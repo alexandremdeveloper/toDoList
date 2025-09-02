@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <div class="container">
+        <h1>Todo List</h1>
+        <form asp-controller="Todo" asp-action="AddTodo" method="post">
+            <input type="text" name="title" placeholder="New Todo" required />
+            <button type="submit">Add</button>
+        </form>
+        <ul>
+            @foreach (var item in Model)
+            {
+                <li>
+                    <span>@item.Title</span>
+                    <form asp-controller="Todo" asp-action="DeleteTodo" method="post" style="display:inline;">
+                        <input type="hidden" name="id" value="@item.Id" />
+                        <button type="submit">Delete</button>
+                    </form>
+                </li>
+            }
+        </ul>
+    </div>
+</body>
+</html>
